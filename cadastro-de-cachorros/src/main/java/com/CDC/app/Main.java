@@ -20,7 +20,7 @@ public class Main {
         boolean sair = false;
 
         // precisa estar DENTRO do main
-        while (!sair) { 
+        while (!sair) {
             //! - operador de negação; sair - é um boolean; enquanto não sairmos da aplicação ela vai continuar rodando
 
             System.out.println("\n--- MENU ---");
@@ -39,7 +39,7 @@ public class Main {
             if (opcao == 1) {
                 System.out.print("Nome do cachorro: ");
                 String nomeC = scanner.nextLine();
-                
+
 
                 System.out.print("Idade: ");
                 int idade = scanner.nextInt();
@@ -49,7 +49,7 @@ public class Main {
                 String raca = scanner.nextLine();
 
                 System.out.print("Cachorro vacinado? (true/false): ");
-                boolean vacinado = scanner.nextBoolean();
+                boolean statusVacinacao = scanner.nextBoolean();
                 scanner.nextLine();
 
                 System.out.print("Nome do dono: ");
@@ -60,7 +60,7 @@ public class Main {
                 String endereco = scanner.nextLine();
 
                 Dono dono = new Dono(nomeDono, telefone, endereco);
-                Cachorro cachorro = new Cachorro(nomeC, idade, raca, vacinado, dono);
+                Cachorro cachorro = new Cachorro(nomeC, idade, raca, statusVacinacao, dono);
                 repositorio.salvar(cachorro);
 
                 System.out.println("Cachorro cadastrado com sucesso!");
@@ -102,7 +102,7 @@ public class Main {
                 String novaRaca = scanner.nextLine();
 
                 System.out.print("Cachorro vacinado? (true/false): ");
-                boolean vacinado = scanner.nextBoolean();
+                boolean statusVacinacao = scanner.nextBoolean();
                 scanner.nextLine();
 
                 System.out.print("Nome do dono: ");
@@ -113,7 +113,7 @@ public class Main {
                 String endereco = scanner.nextLine();
 
                 Dono novoDono = new Dono(nomeDono, telefone, endereco);
-                Cachorro novoCachorro = new Cachorro(novoNome, novaIdade, novaRaca, vacinado, novoDono);
+                Cachorro novoCachorro = new Cachorro(novoNome, novaIdade, novaRaca, statusVacinacao, novoDono);
 
                 boolean atualizado = repositorio.atualizar(nomeAntigo, novoCachorro);
                 if (atualizado) {

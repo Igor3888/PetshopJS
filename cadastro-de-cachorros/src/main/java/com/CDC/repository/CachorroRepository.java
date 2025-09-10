@@ -37,15 +37,8 @@ public List<Cachorro> listar() {
 }
 
 public boolean remover(String nome) {
-    for (Cachorro c : listaCachorros) // pega o cachorro que esta procurando na lista e Verifica se o nome dele é igual ao nome que você quer, ignorando maiúsculas/minúsculas.
-    {
-        if (c.getNome().equalsIgnoreCase(nome)) {
-            listaCachorros.remove(c);
-            return true; // removeu com sucesso
-        }
-    }
-    return false; // não encontrou
-}//utilizando o boolean para dar os resultados verdadeiro ou falso (foi removido, não foi removido)
+    return listaCachorros.removeIf(cachorro -> cachorro.getNome().equalsIgnoreCase(nome));
+}
 
 public boolean atualizar(String nome, Cachorro novoCachorro) {
     for (int i = 0; i < listaCachorros.size(); i++) {
